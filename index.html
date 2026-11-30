@@ -27,7 +27,6 @@
             line-height: 1.5;
         }
 
-        /* Шапка сайту */
         header {
             display: flex;
             justify-content: space-between;
@@ -77,11 +76,8 @@
             transition: 0.2s;
         }
 
-        .cart-btn:hover {
-            opacity: 0.9;
-        }
+        .cart-btn:hover { opacity: 0.9; }
 
-        /* Бокове меню */
         .side-menu {
             position: fixed;
             top: 0;
@@ -97,9 +93,7 @@
             flex-direction: column;
         }
 
-        .side-menu.open {
-            left: 0;
-        }
+        .side-menu.open { left: 0; }
 
         .side-menu-header {
             display: flex;
@@ -138,33 +132,21 @@
             color: var(--gradient-end);
         }
 
-        /* Банер */
         .hero {
             background: linear-gradient(135deg, rgba(255, 65, 108, 0.1), rgba(132, 94, 194, 0.1));
-            padding: 60px 5%;
+            padding: 50px 5%;
             text-align: center;
             margin-bottom: 30px;
         }
 
-        .hero h1 {
-            font-size: 38px;
-            margin-bottom: 10px;
-            letter-spacing: -1px;
-        }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { color: var(--gray-text); max-width: 500px; margin: 0 auto; font-size: 15px; }
 
-        .hero p {
-            color: var(--gray-text);
-            max-width: 500px;
-            margin: 0 auto;
-            font-size: 16px;
-        }
-
-        /* Фільтри категорій */
         .filters {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 30px;
             padding: 0 5%;
         }
@@ -172,7 +154,7 @@
         .filter-btn {
             background: transparent;
             border: 1px solid #ddd;
-            padding: 8px 16px;
+            padding: 7px 14px;
             border-radius: 20px;
             cursor: pointer;
             font-size: 13px;
@@ -193,11 +175,8 @@
             margin: 0 auto;
         }
 
-        .page-section.active-page {
-            display: block;
-        }
+        .page-section.active-page { display: block; }
 
-        /* Сітка товарів */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -221,7 +200,7 @@
 
         .product-img {
             width: 100%;
-            height: 280px;
+            height: 270px;
             object-fit: cover;
             background-color: var(--gray-light);
         }
@@ -242,7 +221,7 @@
         }
 
         .product-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             margin-bottom: 8px;
         }
@@ -292,7 +271,6 @@
             color: #fff;
         }
 
-        /* Кошик */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -305,9 +283,7 @@
             z-index: 1100;
         }
 
-        .modal-overlay.open {
-            display: flex;
-        }
+        .modal-overlay.open { display: flex; }
 
         .cart-drawer {
             background: #fff;
@@ -403,14 +379,12 @@
 
         .list-table th, .list-table td {
             border: 1px solid #eaeaea;
-            padding: 12px;
+            padding: 10px;
             text-align: left;
             font-size: 14px;
         }
 
-        .list-table th {
-            background: var(--gray-light);
-        }
+        .list-table th { background: var(--gray-light); }
 
         footer {
             text-align: center;
@@ -444,7 +418,6 @@
         </ul>
     </div>
 
-    <!-- МАГАЗИН -->
     <div id="page-shop" class="page-section active-page">
         <section class="hero">
             <h1>Твій ідеальний стиль</h1>
@@ -455,19 +428,18 @@
             <button class="filter-btn active" onclick="filterProducts('all', this)">Усі товари</button>
             <button class="filter-btn" onclick="filterProducts('Кофти', this)">Кофти</button>
             <button class="filter-btn" onclick="filterProducts('Штани', this)">Штани</button>
+            <button class="filter-btn" onclick="filterProducts('Футболки', this)">Футболки</button>
             <button class="filter-btn" onclick="filterProducts('Носки', this)">Носки</button>
             <button class="filter-btn" onclick="filterProducts('Рукавички', this)">Рукавички</button>
-            <button class="filter-btn" onclick="filterProducts('Футболки', this)">Футболки</button>
-            <button class="filter-btn" onclick="filterProducts('Шльопанці', this)">Шльопанці</button>
             <button class="filter-btn" onclick="filterProducts('Кросівки', this)">Кросівки</button>
-            <button class="filter-btn" onclick="filterProducts('Зимові капці', this)">Зимові капці</button>
             <button class="filter-btn" onclick="filterProducts('Кімнатні капчики', this)">Кімнатні капчики</button>
+            <button class="filter-btn" onclick="filterProducts('Зимові капці', this)">Зимові капці</button>
+            <button class="filter-btn" onclick="filterProducts('Шльопанці', this)">Шльопанці</button>
         </div>
 
         <main class="products-grid" id="products-container"></main>
     </div>
 
-    <!-- МОЇ ЗАКАЗИ -->
     <div id="page-orders" class="page-section">
         <h2 style="margin-bottom: 20px;">Мої закази</h2>
         <div id="orders-container">
@@ -475,7 +447,6 @@
         </div>
     </div>
 
-    <!-- СПИСОК ТОВАРІВ -->
     <div id="page-inventory" class="page-section">
         <h2 style="margin-bottom: 20px;">Повний прайс-лист товарів</h2>
         <div style="overflow-x: auto;">
@@ -484,6 +455,7 @@
                     <tr>
                         <th>Назва товару</th>
                         <th>Категорія</th>
+                        <th>Доступні розміри</th>
                         <th>Ціна</th>
                     </tr>
                 </thead>
@@ -492,7 +464,6 @@
         </div>
     </div>
 
-    <!-- КОШИК -->
     <div class="modal-overlay" id="cart-modal">
         <div class="cart-drawer">
             <div class="cart-header">
@@ -520,23 +491,52 @@
     </footer>
 
     <script>
-        // База товарів з урахуванням нових надходжень із фото та подвійних цін
+        // ПОВНИЙ СПИСОК УСІХ ТОВАРІВ ЗІ СКРІНШОТІВ (ЦІНИ x2 + ТОЧНІ РОЗМІРИ)
+        // Підказка: заміни посилання в полі image на назви своїх файлів (наприклад, "foto1.jpg")
         const products = [
-            { id: 1, name: "Худі на блискавці (Faith by Faith)", category: "Кофти", price: 650, sizes: ["L"], image: "IMG_5296.png" },
-            { id: 2, name: "Мінімалістична стильна футболка", category: "Футболки", price: 395, sizes: ["L"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
-            { id: 3, name: "Футболка жіноча з принтом", category: "Футболки", price: 400, sizes: ["M"], image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" },
-            { id: 4, name: "Y2K Худі з скелетом", category: "Кофти", price: 700, sizes: ["M"], image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
-            { id: 5, name: "Плюшеве худі оверсайз", category: "Кофти", price: 705, sizes: ["S"], image: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=600&q=80" },
-            { id: 6, name: "Темно-сірі вільні джинси/штани", category: "Штани", price: 960, sizes: ["S", "L"], image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" },
-            { id: 7, name: "Світло-блакитні джинси", category: "Штани", price: 1125, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" },
-            { id: 8, name: "Жіночі мілі капці з вушками", category: "Кімнатні капчики", price: 740, sizes: ["CN 40-41"], image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80" },
-            { id: 9, name: "Плюшеві домашні тапочки Stitch", category: "Кімнатні капчики", price: 1130, sizes: ["CN 255-265"], image: "https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=600&q=80" },
-            { id: 10, name: "Кросівки чоловічі скейтбординг", category: "Кросівки", price: 1210, sizes: ["CN 39", "CN 40", "CN 43"], image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" },
-            { id: 11, name: "Широкі крос-тренувальні кросівки", category: "Кросівки", price: 1910, sizes: ["CN 40", "CN 41"], image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80" },
-            { id: 12, name: "Шльопанці пляжні", category: "Шльопанці", price: 500, sizes: ["40", "41", "42"], image: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=600&q=80" },
-            { id: 13, name: "Зимові теплі капці", category: "Зимові капці", price: 850, sizes: ["38", "39", "40"], image: "https://images.unsplash.com/photo-1588117473063-36c535092040?auto=format&fit=crop&w=600&q=80" },
-            { id: 14, name: "Шкарпетки базові", category: "Носки", price: 150, sizes: ["Універсальний"], image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80" },
-            { id: 15, name: "Рукавички зимові", category: "Рукавички", price: 350, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80" }
+            // 1. Перше фото (твоя худі за 650 грн)
+            { id: 1, name: "Зіп-худі чорне (Faith by Faith)", category: "Кофти", price: 650, sizes: ["L"], image: "IMG_5296.png" },
+
+            // 2. Кофти та світшоти зі скріншотів
+            { id: 2, name: "Y2K Худі з крилами (Purpurno Blue)", category: "Кофти", price: 697, sizes: ["M"], image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "Плюшеве фіолетове худі оверсайз", category: "Кофти", price: 706, sizes: ["S"], image: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Y2K Толстовка на блискавці (Чорний)", category: "Кофти", price: 576, sizes: ["L"], image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Чоловіча худі на блискавці з принтом", category: "Кофти", price: 718, sizes: ["L"], image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Чоловічий худі у вінтажному стилі (Чорний)", category: "Кофти", price: 712, sizes: ["L"], image: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "Однотонний жіночий світшот (Фуксія)", category: "Кофти", price: 504, sizes: ["L"], image: "https://images.unsplash.com/photo-1572495641004-28421ae52e52?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "Жіночий світшот з круглим вирізом (Чорний)", category: "Кофти", price: 504, sizes: ["L"], image: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=600&q=80" },
+
+            // 3. Футболки зі скріншотів
+            { id: 9, name: "Мінімалістична стильна футболка (Чорний)", category: "Футболки", price: 392, sizes: ["L"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "Літня футболка з принтом I'm ok (Темно-сірий)", category: "Футболки", price: 402, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, name: "Чоловіча футболка 100% бавовна (Чорний)", category: "Футболки", price: 732, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, name: "Модна футболка з котиками в навушниках (Чорний)", category: "Футболки", price: 334, sizes: ["Asian L"], image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, name: "Футболка з принтом скелетних рук (Чорний)", category: "Футболки", price: 497, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, name: "Літня футболка з написом на грудях (Чорний)", category: "Футболки", price: 696, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80" },
+
+            // 4. Штани та джинси зі скріншотів
+            { id: 15, name: "Темно-сірі випрані джинси вільного крою", category: "Штани", price: 1474, sizes: ["S", "L"], image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, name: "Світло-блакитні широкі джинси (Блакитне небо)", category: "Штани", price: 1732, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" },
+            { id: 17, name: "Джинси DK85608 X Y2K з високою посадкою (Сірий)", category: "Штани", price: 1100, sizes: ["L", "XL"], image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" },
+            { id: 18, name: "Жіночі широкі джинси з високою талією (Сірий)", category: "Штани", price: 1234, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=600&q=80" },
+            { id: 19, name: "Чоловічі повсякденні вінтажні джинси (Сірий)", category: "Штани", price: 1120, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" },
+
+            // 5. Кросівки зі скріншотів
+            { id: 20, name: "Кеди для скейтбордингу (Чорне в білому)", category: "Кросівки", price: 1213, sizes: ["CN 39 (EU 39)", "CN 40 (EU 40)", "CN 43 (EU 42.5)"], image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80" },
+            { id: 21, name: "ZQBOBING Осінньо-зимові широкі кросівки (Чорний)", category: "Кросівки", price: 2912, sizes: ["CN 40 wide", "CN 41 wide"], image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" },
+            { id: 22, name: "Чоловічі кросівки для активного відпочинку (Сріблястий)", category: "Кросівки", price: 1752, sizes: ["CN 40 wide", "CN 43 wide"], image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80" },
+            { id: 23, name: "Чорні кеди на білій підошві для скейтбордингу", category: "Кросівки", price: 2084, sizes: ["CN 40 (EU 39.5)", "CN 41 (EU 40.5)", "CN 43 (EU 42)"], image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=600&q=80" },
+            { id: 24, name: "Широкі крос-тренувальні кросівки (Сірий)", category: "Кросівки", price: 2397, sizes: ["CN 40 wide (EU 39.5)", "CN 43 wide (EU 42)"], image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&q=80" },
+
+            // 6. Кімнатні капчики зі скріншотів
+            { id: 25, name: "Милі пухнасті капці з вушками (Білий)", category: "Кімнатні капчики", price: 739, sizes: ["CN 40-41 (EU 38.5-39)"], image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80" },
+            { id: 26, name: "Плюшеві домашні тапочки Stitch (Синій)", category: "Кімнатні капчики", price: 1130, sizes: ["CN 255-265 (EU 40.5-41)"], image: "https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=600&q=80" },
+
+            // 7. Інші базові категорії з твого меню (Носки, Рукавички, Шльопанці, Зимові капці)
+            { id: 27, name: "Шкарпетки високі базові", category: "Носки", price: 150, sizes: ["Універсальний (36-44)"], image: "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=600&q=80" },
+            { id: 28, name: "Теплі зимові рукавички", category: "Рукавички", price: 350, sizes: ["M", "L"], image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=600&q=80" },
+            { id: 29, name: "Шльопанці повсякденні Light", category: "Шльопанці", price: 500, sizes: ["39", "40", "41", "42", "43"], image: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=600&q=80" },
+            { id: 30, name: "Зимові утеплені капці", category: "Зимові капці", price: 850, sizes: ["38", "39", "40", "41"], image: "https://images.unsplash.com/photo-1588117473063-36c535092040?auto=format&fit=crop&w=600&q=80" }
         ];
 
         let cart = [];
@@ -713,6 +713,7 @@
                 <tr>
                     <td><b>${p.name}</b></td>
                     <td>${p.category}</td>
+                    <td>${p.sizes.join(', ')}</td>
                     <td><b>${p.price} грн</b></td>
                 </tr>
             `).join('');
